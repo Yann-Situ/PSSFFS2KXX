@@ -147,7 +147,7 @@ texture = ExtResource("2_704tn")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Bubble"]
 libraries = {
-"": SubResource("AnimationLibrary_ok3mf")
+&"": SubResource("AnimationLibrary_ok3mf")
 }
 
 [connection signal="handler_entered" from="." to="Bubble/AnimationPlayer" method="play" binds= ["bubble-pop"]]

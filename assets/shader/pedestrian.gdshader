@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode blend_mix;
 
-uniform sampler2D grad_skin: hint_default_black;
+uniform sampler2D grad_0: hint_default_black;
 uniform sampler2D grad_1: hint_default_black;
 uniform sampler2D grad_2: hint_default_black;
 uniform sampler2D grad_3: hint_default_black;
@@ -15,7 +15,7 @@ void fragment() {
 	vec4 t = texture(TEXTURE, UV);
 	vec4 c = t;
 	if (t.r == t.b && t.r == t.g) {
-		c = vec4(texture(grad_skin, vec2(t.r, 0.0)).rgb, t.a);
+		c = vec4(texture(grad_0, vec2(t.r, 0.0)).rgb, t.a);
 	}
 	else if (t.r == 1.0) {
 		c = vec4(texture(grad_1, vec2(t.g, 0.0)).rgb, t.a);

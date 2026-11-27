@@ -16,6 +16,7 @@ script = ExtResource("1_b8ls5")
 visible = false
 z_index = 0
 z_as_relative = true
+position = Vector2(8, -32)
 
 [node name="InteractionArea" parent="." instance=ExtResource("3_fad4h")]
 

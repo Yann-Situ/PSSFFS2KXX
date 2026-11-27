@@ -6,7 +6,7 @@ extends Path2D
 @export_range(2, 1024) var nb_line_points : int = 30 # (int, 2, 1024)
 
 ## aza
-@export_range(1.0, 10.0) var line_width : float = 2.0 :
+@export_range(1.0, 30.0) var line_width : float = 2.0 :
 	set = set_width # pix/pix # (float,1.0, 10.0)
 @export var line_modulate : Color :
 	set = set_line_modulate # (Color, RGBA)

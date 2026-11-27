@@ -10,6 +10,8 @@ extends PlayerMovementState
 @export var slide_state : State
 @export var crouch_state : State
 
+var _perform_halfturn_temp = false
+
 func _ready():
 	animation_variations = [["idle"], ["walk"], ["stand_stop"], ["halfturn"]]
 
@@ -38,13 +40,21 @@ func branch() -> State:
 	return self
 
 func animation_process() -> void:
-	set_variation(0) # ["idle"]
-	if logic.direction_sprite_change.ing:
+	if _perform_halfturn_temp :
+		_perform_halfturn_temp = false
 		set_variation(3) # ["turn"]
 		player.effect_handler.dust_start()
+		play_animation(true, true) # with priority
 	elif logic.side.ing :
 		if (logic.direction_pressed.x == 0):
 			set_variation(2) # ["standstop"]
 		else :
 			set_variation(1) # ["walk"]
-	play_animation(true) # with priority
+		play_animation(true) # with priority
+	else:
+		set_variation(0) # ["idle"]
+		play_animation(false) # without priority
+
+
+func _on_status_logic_direction_sprite_changed() -> void:
+	_perform_halfturn_temp = true

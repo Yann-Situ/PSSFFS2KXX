@@ -907,7 +907,9 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="27"]
-length = 5.25
+length = 2.0
+loop_mode = 1
+step = 0.04
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -915,10 +917,10 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.9, 1, 1.8, 1.9, 2, 2.7, 2.8, 3.6, 3.7, 3.8, 4.5, 4.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.84, 1, 1.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [199, 200, 201, 202, 199, 199, 200, 201, 202, 199, 199, 200, 201, 202, 199]
+"values": [199, 200, 201, 202]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -927,10 +929,10 @@ tracks/1/path = NodePath("../BallHandler/HasBallPosition:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3, 1, 1.8, 2.1, 2.8, 3.6, 3.9, 4.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [Vector2(-7, -6), Vector2(-6, -7), Vector2(-7, -6), Vector2(-6, -6), Vector2(-7, -7), Vector2(-7, -6), Vector2(-7, -6), Vector2(-7, -7), Vector2(-6, -5)]
+"values": [Vector2(-2, 1), Vector2(-2, 0)]
 }
 
 [sub_resource type="Animation" id="28"]
@@ -2095,6 +2097,7 @@ script = ExtResource("10_ytx1q")
 [node name="Slide" type="Node" parent="StateMachine/GroundStates" node_paths=PackedStringArray("belong_state", "action_state", "fall_state", "crouch_state", "player", "logic", "animation_player")]
 script = ExtResource("21_fmd78")
 ambient_modifier = SubResource("Resource_neovj")
+duration = 1.0
 belong_state = NodePath("../../BelongStates")
 action_state = NodePath("../../ActionStates")
 fall_state = NodePath("../../AirStates/Fall")
@@ -2106,6 +2109,7 @@ animation_player = NodePath("../../../Flipper/Sprite2D/PlayerAnimation")
 [node name="Land" type="Node" parent="StateMachine/GroundStates" node_paths=PackedStringArray("belong_state", "action_state", "fall_state", "jump_state", "stand_state", "crouch_state", "player", "logic", "animation_player")]
 script = ExtResource("22_bsg40")
 land_threshold = 200.0
+wave_threshold = 350.0
 belong_state = NodePath("../../BelongStates")
 action_state = NodePath("../../ActionStates")
 fall_state = NodePath("../../AirStates/Fall")
@@ -2167,7 +2171,7 @@ animation_player = NodePath("../../../Flipper/Sprite2D/PlayerAnimation")
 
 [node name="Jump" type="Node" parent="StateMachine/AirStates" node_paths=PackedStringArray("belong_state", "action_state", "land_state", "stand_state", "fallwall_state", "walljump_state", "fall_state", "player", "logic", "animation_player")]
 script = ExtResource("27_fitg4")
-jump_speed = -414.0
+jump_speed = -384.0
 belong_state = NodePath("../../BelongStates")
 action_state = NodePath("../../ActionStates")
 land_state = NodePath("../../GroundStates/Land")
@@ -2181,9 +2185,9 @@ animation_player = NodePath("../../../Flipper/Sprite2D/PlayerAnimation")
 
 [node name="Walljump" type="Node" parent="StateMachine/AirStates" node_paths=PackedStringArray("belong_state", "action_state", "land_state", "fallwall_state", "fall_state", "player", "logic", "animation_player")]
 script = ExtResource("28_dt7qh")
-walljump_velocity = Vector2(290, -330)
-mountwalljump_velocity = Vector2(290, -450)
-mountwalljump_thresh = -100.0
+walljump_velocity = Vector2(270, -310)
+mountwalljump_velocity = Vector2(210, -420)
+mountwalljump_thresh = -71.0
 no_side_delay = 0.25
 belong_state = NodePath("../../BelongStates")
 action_state = NodePath("../../ActionStates")
@@ -2388,6 +2392,7 @@ offset_bottom = 25.0
 fit_content = true
 
 [node name="DebugInterface" type="MarginContainer" parent="UI" node_paths=PackedStringArray("player")]
+visible = false
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -2439,6 +2444,7 @@ horizontal_alignment = 2
 [node name="ComboHandler" type="Node" parent="." node_paths=PackedStringArray("audio_add_element")]
 script = ExtResource("63_cevr1")
 audio_add_element = NodePath("AudioAddElement")
+audio_add_element_base_volume = -10.0
 
 [node name="AudioAddElement" type="AudioStreamPlayer" parent="ComboHandler"]
 stream = ExtResource("62_7urpy")
@@ -2484,4 +2490,5 @@ metadata/_edit_lock_ = true
 [connection signal="body_entered" from="Flipper/BallHandler" to="Flipper/BallHandler" method="_on_Ball_Handler_body_entered"]
 [connection signal="body_entered" from="Flipper/BallHandler/BallWallDetector" to="Flipper/BallHandler" method="_on_BallWallDetector_body_entered"]
 [connection signal="body_exited" from="Flipper/BallHandler/BallWallDetector" to="Flipper/BallHandler" method="_on_BallWallDetector_body_exited"]
+[connection signal="direction_sprite_changed" from="StateMachine/StatusLogic" to="StateMachine/GroundStates/Stand" method="_on_status_logic_direction_sprite_changed"]
 [connection signal="end_combo" from="ComboHandler" to="ComboHandler/AudioEndCombo" method="play" unbinds=1]

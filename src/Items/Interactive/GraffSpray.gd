@@ -32,12 +32,19 @@ func _ready():
 ################################################################################
 func _on_Area2D_body_entered(body):
 	if not collected:
-		collect()
+		collect(body)
 
-func collect():
+func collect(body):
 	print(name+" collected!")
 	collected = true
 	spray_collected.emit(self)
+	if body is Player:
+		var element = ComboElement.new()
+		element.name = "Spray Collected"
+		element.additional_score = 200
+		element.additional_multiplier = 0.25
+		element.remaining_time = 4.0
+		body.combo_handler.add_combo_element(element)
 	GlobalEffect.make_distortion(self.global_position, 0.5, "subtle")
 	$AnimationPlayer.play("collect")
 	$AudioCheers.play()

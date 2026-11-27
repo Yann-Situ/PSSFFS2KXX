@@ -230,7 +230,7 @@ func update_ambient_data() -> void:
 func update_fullspeed_handler() -> void:
 	var v = movement.velocity#get_real_velocity()
 	if !fullspeed_handler.is_activated() and !fullspeed_handler.is_locked():
-		if abs(v.x) >= 500 or abs(v.y) >= 650 or v.length() >= 700:
+		if abs(v.x) >= 460 or abs(v.y) >= 650 or v.length() >= 700:
 			fullspeed_handler.start()
 			
 			if !S.dunkdash.ing:

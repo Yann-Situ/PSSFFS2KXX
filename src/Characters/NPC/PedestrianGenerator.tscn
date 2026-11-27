@@ -1,8 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://bibx4tlfcbuxm"]
+[gd_scene load_steps=3 format=3 uid="uid://bibx4tlfcbuxm"]
 
 [ext_resource type="Script" uid="uid://luclcbwvknwq" path="res://src/Characters/NPC/PedestrianGenerator.gd" id="1"]
+[ext_resource type="Script" uid="uid://1pkq8p76tt6m" path="res://src/Characters/NPC/CharacterGenerator/CharacterGenerator.gd" id="2_o8xab"]
 
 [node name="PedestrianGenerator" type="Node2D"]
 z_index = 100
 z_as_relative = false
 script = ExtResource("1")
+
+[node name="CharacterGenerator" type="Node" parent="."]
+script = ExtResource("2_o8xab")
+metadata/_custom_type_script = "uid://1pkq8p76tt6m"

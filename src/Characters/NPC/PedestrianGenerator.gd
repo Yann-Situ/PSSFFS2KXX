@@ -22,9 +22,11 @@ class_name PedestrianGenerator
 const pedestrian_scene = preload("res://src/Characters/NPC/Pedestrian.tscn")
 const PEDESTRIAN_HEIGHT = 64.0 #px
 
+@onready var character_generator : CharacterGenerator = $CharacterGenerator
 var rng = RandomNumberGenerator.new()
 
 func _ready():
+	assert(character_generator != null)
 	rng.seed = hash(get_instance_id())
 	if Engine.is_editor_hint():
 		set_process(true)
@@ -42,9 +44,11 @@ func _draw():
 		
 func generate_pedestrian(global_pos : Vector2 = self.global_position, direction : int = 0) -> Node:
 	var pedestrian = pedestrian_scene.instantiate()
-	pedestrian.get_node("Sprite2D").texture = load("res://assets/art/characters/Pedestrian_"+str(randi()%7+1)+".png")
-	# TODO above line is ugly, it needs to be change for a clever solution
-	
+	#pedestrian.get_node("Sprite2D").texture = load("res://assets/art/characters/Pedestrian_"+str(randi()%7+1)+".png")
+	# above line is ugly, it was changed for a clever solution:
+	var image = character_generator.generate()
+	var texture = ImageTexture.create_from_image(image)
+	pedestrian.get_node("Sprite2D").texture = texture
 	add_child(pedestrian)
 	if palette_scheme_sampler:
 		var p = palette_scheme_sampler.sample(rng)

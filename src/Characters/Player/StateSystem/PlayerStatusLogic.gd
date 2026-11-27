@@ -1,6 +1,8 @@
 extends StatusLogic
 class_name PlayerStatusLogic
 
+signal direction_sprite_changed
+
 @export var player : Player
 
 @export var ball_handler : BallHandler
@@ -229,6 +231,7 @@ func update_status():
 	direction_sprite_change.ing = (direction_sprite*direction_pressed.x < 0) and\
 	 	direction_sprite_change.can
 	if direction_sprite_change.ing:
+		direction_sprite_changed.emit()
 		# we need to change sprite direction
 		player.set_flip_h(direction_pressed.x < 0)
 		direction_sprite *= -1

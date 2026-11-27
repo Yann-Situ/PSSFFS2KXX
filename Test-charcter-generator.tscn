@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c587qyvhcdes"]
+
+[ext_resource type="Script" uid="uid://1pkq8p76tt6m" path="res://src/Characters/NPC/CharacterGenerator/CharacterGenerator.gd" id="1_jtv40"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("1_jtv40")
+output_directory = "res://assets/art/characters/pedestrian-assets/generated-characters"

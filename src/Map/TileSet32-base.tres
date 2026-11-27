@@ -2724,6 +2724,27 @@ texture = ExtResource("16_wsrcr")
 21:6/0/material = ExtResource("15_kur11")
 21:7/0 = 0
 21:7/0/material = ExtResource("15_kur11")
+0:16/size_in_atlas = Vector2i(8, 4)
+0:16/0 = 0
+0:16/0/material = ExtResource("15_kur11")
+8:16/size_in_atlas = Vector2i(6, 4)
+8:16/0 = 0
+8:16/0/material = ExtResource("15_kur11")
+14:16/size_in_atlas = Vector2i(6, 2)
+14:16/0 = 0
+14:16/0/material = ExtResource("15_kur11")
+20:16/size_in_atlas = Vector2i(4, 4)
+20:16/0 = 0
+20:16/0/material = ExtResource("15_kur11")
+24:16/size_in_atlas = Vector2i(16, 8)
+24:16/0 = 0
+24:16/0/material = ExtResource("15_kur11")
+40:16/size_in_atlas = Vector2i(12, 6)
+40:16/0 = 0
+40:16/0/material = ExtResource("15_kur11")
+52:16/size_in_atlas = Vector2i(8, 4)
+52:16/0 = 0
+52:16/0/material = ExtResource("15_kur11")
 
 [resource]
 tile_size = Vector2i(32, 32)

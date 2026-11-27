@@ -6,6 +6,7 @@ signal end_combo(final_score : int)
 signal combo_element_added(combo_element : ComboElement, count : int)
 
 @export var audio_add_element : AudioStreamPlayer
+@export var audio_add_element_base_volume : float = -12.0
 
 var combo_elements : Array[ComboElement] = []
 var combo_element_name_counts : Dictionary = {}
@@ -38,9 +39,10 @@ func add_combo_element(combo_element : ComboElement) -> void :
 		combo_element_name_counts[combo_element.name] += 1
 	else:
 		combo_element_name_counts[combo_element.name] = 1
-		if audio_add_element:
+		if audio_add_element: # TODO maybe should be in a dedicated sound node
 			audio_add_element.play()
-			audio_add_element.pitch_scale += 0.08
+			audio_add_element.volume_db = audio_add_element_base_volume - 60.0/(1.25*abs(current_multiplier)+0.1)
+			audio_add_element.pitch_scale = 1.0 + abs(current_multiplier-1.0) * 0.08
 	var count = combo_element_name_counts[combo_element.name]
 	update_timer(max(1.5+1.5/count, remaining_time+1.5/count))
 	combo_element_added.emit(combo_element, count)
@@ -72,5 +74,3 @@ func _reset_combo() -> void :
 	current_score = 0
 	current_multiplier = 0.0
 	remaining_time = 0.0
-	if audio_add_element:
-		audio_add_element.pitch_scale = 1.0

@@ -16,12 +16,13 @@ func set_variation(v : int):
 func set_variation_priority(v : int):
 	variation = max(v % max(animation_variations.size(),1), variation)
 
-func play_animation(priority = false):
+func play_animation(priority = false, reset = false):
 	if !animation_player or animation_variations.is_empty():
 		# push_warning("no animation or animation_player is null")
 		return
 	if animation_player.is_playing() and \
-		(variation == variation_playing or (priority and variation < variation_playing)):
+		((!reset and variation == variation_playing) or \
+			(priority and variation < variation_playing)):
 		return
 
 	variation_playing = variation

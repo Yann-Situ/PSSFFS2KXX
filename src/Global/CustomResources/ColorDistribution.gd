@@ -1,3 +1,4 @@
+@tool
 extends ColorSampler
 class_name ColorDistribution
 

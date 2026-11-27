@@ -76,8 +76,8 @@ _data = [Vector2(0, 0), 0.0, 2.92727, 0, 1, Vector2(0.0652174, 0.190909), 0.0, 0
 point_count = 5
 
 [sub_resource type="Curve" id="39"]
-_data = [Vector2(0.528256, 0.936364), 0.0, 0.0, 0, 0]
-point_count = 1
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.246347, 1), 0.0, 0.0, 0, 0, Vector2(0.496869, 0.984718), 0.0, 0.0, 0, 0, Vector2(0.749478, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
 
 [sub_resource type="Curve" id="33"]
 _data = [Vector2(0, 1), 0.0, -0.100886, 0, 0, Vector2(0.804348, 0), 0.00703578, 0.0, 0, 0]

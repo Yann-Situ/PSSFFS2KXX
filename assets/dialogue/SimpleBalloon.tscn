@@ -63,7 +63,6 @@ _data = {
 [node name="SimpleBalloon" type="Node2D"]
 z_index = 200
 z_as_relative = false
-position = Vector2(0, -16)
 script = ExtResource("1_k6gwo")
 
 [node name="CanvasLayer" type="Control" parent="."]
@@ -120,7 +119,7 @@ polygon = PackedVector2Array(0, 0, 8, -24, 26, -24)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer"]
 unique_name_in_owner = true
 libraries = {
-"": SubResource("AnimationLibrary_8amah")
+&"": SubResource("AnimationLibrary_8amah")
 }
 
 [connection signal="gui_input" from="CanvasLayer/Balloon" to="." method="_on_balloon_gui_input"]

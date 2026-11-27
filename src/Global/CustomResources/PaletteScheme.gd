@@ -1,9 +1,10 @@
+@tool
 @icon("res://assets/art/icons/palette-gradient.png")
 extends Resource
 class_name PaletteScheme
 ## Just contain a list of gradients. Often dark-to-light gradients to colorize
 ## sprites with a palette.
-var gradients = [] # (Array, Gradient)
+@export var gradients : Array[Gradient] = [] # (Array, Gradient)
 
 func size() -> int:
 	return gradients.size()
@@ -87,3 +88,27 @@ func display():
 			s+=(str(gradient.sample(i)))
 		s+=("]\n")
 	print(s)
+
+#######################################################
+
+# apply to pedestrian shader_material
+func apply_to_shader_material(m : ShaderMaterial):
+	if gradients.size() < 4:
+		push_warning("not enough gradients ("+str(gradients.size())+"<4)")
+		return
+	var gt_skin = GradientTexture2D.new()
+	gt_skin.width = 64
+	gt_skin.set_gradient(get_gradient(0))
+	m.set_shader_parameter("grad_0", gt_skin)
+	var gt_1 = GradientTexture2D.new()
+	gt_1.width = 64
+	gt_1.set_gradient(get_gradient(1))
+	m.set_shader_parameter("grad_1", gt_1)
+	var gt_2 = GradientTexture2D.new()
+	gt_2.width = 64
+	gt_2.set_gradient(get_gradient(2))
+	m.set_shader_parameter("grad_2", gt_2)
+	var gt_3 = GradientTexture2D.new()
+	gt_3.width = 64
+	gt_3.set_gradient(get_gradient(3))
+	m.set_shader_parameter("grad_3", gt_3)

@@ -31,7 +31,7 @@ func apply_palette_scheme(palette : PaletteScheme):
 	var gt_skin = GradientTexture2D.new()
 	gt_skin.width = 64
 	gt_skin.set_gradient(palette.get_gradient(0))
-	m.set_shader_parameter("grad_skin", gt_skin)
+	m.set_shader_parameter("grad_0", gt_skin)
 	var gt_1 = GradientTexture2D.new()
 	gt_1.width = 64
 	gt_1.set_gradient(palette.get_gradient(1))
